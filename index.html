@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pied diabétique – Premier cas clinique</title>
+<style>
+/* VOICE: clinical, calm — the slides speak, the frame stays quiet
+   IDEA: a projection room — the deck on a dark stage, nothing else
+   PICTURE: each slide exactly as in the PowerPoint, photos open full size
+   COLOUR and TYPE: deck navy #1D2147 stage, magenta #B3197C accent, Lato
+   LAYOUT: one slide at a time, centred 16:9, slim control bar below */
+:root{color-scheme:dark;--stage:#12142c;--bar:#1D2147;--mag:#B3197C;--ink:#eef0f8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.4 Lato,Calibri,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+.deck{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.cell{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:12px}
+.slide{position:relative;width:min(100%,calc((100vh - 84px)*16/9));aspect-ratio:16/9;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.45);border-radius:4px;overflow:hidden}
+.slide>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hot{position:absolute;border:0;padding:0;background:transparent;cursor:zoom-in;border-radius:6px;transition:box-shadow .2s,transform .2s}
+.hot:hover,.hot:focus-visible{box-shadow:0 0 0 3px var(--mag);outline:none}
+.hot.v{cursor:pointer;display:grid;place-items:center}
+.hot.v span{width:clamp(26px,3.2vw,54px);aspect-ratio:1;border-radius:50%;background:rgba(179,25,124,.92);box-shadow:0 4px 14px rgba(0,0,0,.4);display:grid;place-items:center}
+.hot.v span::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.bar{height:60px;display:flex;align-items:center;justify-content:center;gap:14px;background:var(--bar)}
+.bar button{height:44px;min-width:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(255,255,255,.1);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.bar button:hover,.bar button:focus-visible{background:var(--mag);outline:none}
+.count{font-variant-numeric:tabular-nums;min-width:70px;text-align:center}
+.lb{position:fixed;inset:0;background:rgba(14,16,36,.9);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:3vh 3vw;z-index:10;cursor:zoom-out;opacity:0;transition:opacity .25s}
+.lb.on{display:flex}.lb.show{opacity:1}
+.lb img,.lb video{max-width:94vw;max-height:84vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:3px solid #fff;background:#000;transform:scale(.96);transition:transform .25s}
+.lb.show img,.lb.show video{transform:scale(1)}
+.lb video{cursor:default}
+.lb p{margin:0;background:rgba(29,33,71,.85);padding:6px 16px;border-radius:20px;font-weight:700}
+.lb p:empty{display:none}
+.x{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:24px;cursor:pointer}
+.hint{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);background:rgba(29,33,71,.92);padding:8px 16px;border-radius:20px;font-size:13px;transition:opacity .6s;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.lb,.lb img,.lb video,.hot{transition:none}}
+</style></head><body>
+<main class="deck" id="deck"></main>
+<nav class="bar">
+<button id="prev" aria-label="Slide précédente">←</button>
+<span class="count" id="count">1 / 21</span>
+<button id="next" aria-label="Slide suivante">→</button>
+<button id="fs">Plein écran</button>
+</nav>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Fermer">×</button><div id="lbBody"></div><p id="lbCap"></p></div>
+<div class="hint" id="hint">Cliquez sur une photo ou une vidéo pour l'agrandir · ← → pour changer de slide</div>
+<script>
+{
+const DATA = [{"bg": "slides/01.jpg", "items": []}, {"bg": "slides/02.jpg", "items": [{"type": "img", "box": [8.073, 31.362, 3.75, 6.667], "src": "img/91ac8ba726.jpg", "cap": ""}, {"type": "img", "box": [37.343, 31.362, 3.75, 6.667], "src": "img/3674ac21d4.jpg", "cap": ""}, {"type": "img", "box": [8.073, 52.979, 3.75, 6.667], "src": "img/027bca0b55.jpg", "cap": ""}, {"type": "img", "box": [37.343, 52.979, 3.75, 6.667], "src": "img/6ad4ad8938.jpg", "cap": ""}, {"type": "img", "box": [8.073, 72.91, 3.75, 6.667], "src": "img/d9ddec33ce.jpg", "cap": ""}, {"type": "img", "box": [37.343, 72.91, 3.75, 6.667], "src": "img/a8a1b46f20.jpg", "cap": ""}]}, {"bg": "slides/03.jpg", "items": []}, {"bg": "slides/04.jpg", "items": [{"type": "img", "box": [68.024, 18.635, 5.427, 18.635], "src": "img/06771a99c5.jpg", "cap": ""}, {"type": "img", "box": [74.337, 18.635, 4.814, 18.635], "src": "img/8b1c96a2c9.jpg", "cap": ""}, {"type": "img", "box": [80.037, 18.635, 6.988, 18.635], "src": "img/fc8d3345f3.jpg", "cap": ""}, {"type": "img", "box": [44.291, 43.632, 4.321, 14.836], "src": "img/08b91723c3.jpg", "cap": ""}, {"type": "img", "box": [56.347, 43.632, 6.259, 14.836], "src": "img/a325793002.jpg", "cap": ""}, {"type": "img", "box": [49.35, 43.632, 6.259, 14.836], "src": "img/9c6f12e7f3.jpg", "cap": ""}, {"type": "img", "box": [63.345, 43.632, 4.32, 14.836], "src": "img/3a326985c8.jpg", "cap": ""}, {"type": "img", "box": [85.896, 43.632, 6.259, 14.836], "src": "img/27b7959ae6.jpg", "cap": ""}, {"type": "img", "box": [78.899, 43.632, 6.259, 14.836], "src": "img/075f820791.jpg", "cap": ""}, {"type": "img", "box": [68.403, 43.632, 4.698, 14.836], "src": "img/f2fec4dff2.jpg", "cap": ""}, {"type": "img", "box": [46.831, 63.783, 11.763, 27.815], "src": "img/01d240ed0c.jpg", "cap": ""}, {"type": "img", "box": [59.628, 63.783, 11.459, 27.815], "src": "img/d1d383e464.jpg", "cap": ""}, {"type": "img", "box": [72.12, 63.783, 12.328, 27.815], "src": "img/314cf75563.jpg", "cap": ""}, {"type": "video", "box": [73.84, 43.632, 4.321, 14.836], "src": "vid/16dc07979f.mp4"}]}, {"bg": "slides/05.jpg", "items": []}, {"bg": "slides/06.jpg", "items": []}, {"bg": "slides/07.jpg", "items": []}, {"bg": "slides/08.jpg", "items": []}, {"bg": "slides/09.jpg", "items": []}, {"bg": "slides/10.jpg", "items": [{"type": "img", "box": [37.56, 54.856, 10.074, 27.559], "src": "img/6f5a5916d5.jpg", "cap": ""}, {"type": "img", "box": [20.61, 54.856, 9.272, 27.559], "src": "img/a5f5e674ef.jpg", "cap": ""}, {"type": "img", "box": [71.485, 54.856, 7.915, 27.559], "src": "img/a18f41f7a1.jpg", "cap": ""}, {"type": "img", "box": [55.31, 54.856, 8.497, 27.559], "src": "img/2ca1c93bc0.jpg", "cap": ""}]}, {"bg": "slides/11.jpg", "items": [{"type": "img", "box": [65.063, 57.48, 17.4, 28.609], "src": "img/44179eba0d.jpg", "cap": "Chaussure de décharge"}, {"type": "video", "box": [83.644, 57.48, 9.052, 28.609], "src": "vid/47614f5c3f.mp4"}]}, {"bg": "slides/12.jpg", "items": []}, {"bg": "slides/13.jpg", "items": [{"type": "img", "box": [9.168, 27.822, 28.376, 55.118], "src": "img/135d66beea.jpg", "cap": ""}, {"type": "img", "box": [43.287, 27.822, 10.789, 24.278], "src": "img/bb52264cf2.jpg", "cap": ""}, {"type": "img", "box": [43.698, 53.937, 9.969, 24.278], "src": "img/74c8bde4c0.jpg", "cap": ""}, {"type": "img", "box": [57.172, 27.822, 32.922, 50.394], "src": "img/a762951b77.jpg", "cap": ""}]}, {"bg": "slides/14.jpg", "items": [{"type": "video", "box": [25.564, 23.514, 11.101, 35.386], "src": "vid/32b19a6cfa.mp4"}, {"type": "video", "box": [6.673, 23.514, 18.005, 35.386], "src": "vid/81c3c16358.mp4"}, {"type": "video", "box": [37.55, 23.514, 18.005, 35.386], "src": "vid/7398a6a5e6.mp4"}, {"type": "video", "box": [56.441, 23.514, 18.005, 35.386], "src": "vid/75491c4ae5.mp4"}, {"type": "video", "box": [75.332, 23.514, 18.005, 35.386], "src": "vid/6382f369f2.mp4"}]}, {"bg": "slides/15.jpg", "items": [{"type": "img", "box": [51.378, 22.351, 17.408, 29.144], "src": "img/3615f971af.jpg", "cap": ""}, {"type": "img", "box": [69.819, 22.351, 10.189, 29.144], "src": "img/c4b08ebc73.jpg", "cap": ""}, {"type": "img", "box": [81.041, 22.351, 12.295, 29.144], "src": "img/f596392964.jpg", "cap": ""}, {"type": "img", "box": [51.378, 53.332, 12.038, 31.403], "src": "img/abf628289e.jpg", "cap": ""}, {"type": "img", "box": [77.684, 53.332, 15.652, 31.403], "src": "img/3cf3bcd822.jpg", "cap": ""}, {"type": "img", "box": [64.449, 53.332, 12.201, 31.403], "src": "img/febf2c783b.jpg", "cap": ""}]}, {"bg": "slides/16.jpg", "items": [{"type": "img", "box": [61.229, 62.527, 12.264, 24.088], "src": "img/93b5654e38.jpg", "cap": ""}, {"type": "video", "box": [51.378, 20.472, 20.463, 40.217], "src": "vid/88954e64f6.mp4"}, {"type": "video", "box": [72.874, 20.472, 20.463, 40.217], "src": "vid/585f2a0a53.mp4"}, {"type": "img", "box": [74.526, 62.527, 8.96, 24.088], "src": "img/308d742a7c.jpg", "cap": ""}]}, {"bg": "slides/17.jpg", "items": [{"type": "img", "box": [54.165, 23.148, 19.27, 30.555], "src": "img/96c2a37b8f.jpg", "cap": ""}, {"type": "img", "box": [74.061, 23.148, 19.27, 30.555], "src": "img/2e8762f9df.jpg", "cap": ""}, {"type": "img", "box": [54.165, 54.813, 19.27, 30.555], "src": "img/6cb7f6c140.jpg", "cap": ""}, {"type": "img", "box": [74.061, 54.813, 19.27, 30.555], "src": "img/d2069bfad8.jpg", "cap": ""}]}, {"bg": "slides/18.jpg", "items": [{"type": "img", "box": [6.673, 51.097, 20.632, 32.714], "src": "img/e371688ef0.jpg", "cap": ""}, {"type": "img", "box": [28.191, 51.097, 20.632, 32.714], "src": "img/fdc22f037a.jpg", "cap": ""}, {"type": "img", "box": [51.186, 51.097, 20.632, 32.714], "src": "img/c14ea47571.jpg", "cap": ""}, {"type": "img", "box": [72.704, 51.097, 20.632, 32.714], "src": "img/3dc584f80c.jpg", "cap": ""}]}, {"bg": "slides/19.jpg", "items": [{"type": "img", "box": [6.673, 33.287, 13.804, 39.462], "src": "img/96fdce6579.jpg", "cap": ""}, {"type": "img", "box": [21.363, 33.287, 13.804, 39.462], "src": "img/492ca6b322.jpg", "cap": ""}, {"type": "img", "box": [36.053, 33.287, 13.804, 39.462], "src": "img/15bf0cb776.jpg", "cap": ""}, {"type": "img", "box": [50.743, 33.287, 13.804, 39.462], "src": "img/974cf5c6f1.jpg", "cap": ""}]}, {"bg": "slides/20.jpg", "items": [{"type": "img", "box": [54.117, 19.17, 9.674, 30.574], "src": "img/0f764f13bc.jpg", "cap": "Empreinte plantaire"}, {"type": "img", "box": [76.494, 19.17, 9.674, 30.574], "src": "img/70f42556f8.jpg", "cap": "Orthoplastie"}, {"type": "img", "box": [64.677, 19.17, 10.932, 30.574], "src": "img/f3cbfac0fe.jpg", "cap": "Semelle sur mesure"}, {"type": "img", "box": [54.26, 51.318, 15.44, 36.599], "src": "img/df19512274.jpg", "cap": "Orthoplastie + semelle"}, {"type": "img", "box": [70.586, 51.318, 15.44, 36.599], "src": "img/451ae31818.jpg", "cap": "Chaussure thérapeutique"}]}, {"bg": "slides/21.jpg", "items": []}];
+const deck=document.getElementById('deck'),count=document.getElementById('count');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+deck.innerHTML=DATA.map((s,i)=>`<section class="cell" aria-label="Slide ${i+1}"><div class="slide">
+<img class="bg" src="${esc(s.bg)}" alt="Slide ${i+1}" ${i>1?'loading="lazy"':''}>
+${s.items.map((it,k)=>`<button class="hot ${it.type==='video'?'v':''}" data-s="${i}" data-k="${k}" style="left:${it.box[0]}%;top:${it.box[1]}%;width:${it.box[2]}%;height:${it.box[3]}%" aria-label="${it.type==='video'?'Lire la vidéo':'Agrandir la photo'}">${it.type==='video'?'<span></span>':''}</button>`).join('')}
+</div></section>`).join('');
+const cells=[...deck.children];let cur=0;
+const go=i=>{cur=Math.max(0,Math.min(cells.length-1,i));cells[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});count.textContent=`${cur+1} / ${cells.length}`;};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){cur=cells.indexOf(e.target);count.textContent=`${cur+1} / ${cells.length}`;}}),{root:deck,threshold:[.6]});
+cells.forEach(c=>io.observe(c));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
+const lb=document.getElementById('lb'),body=document.getElementById('lbBody'),cap=document.getElementById('lbCap');
+const open=it=>{body.innerHTML=it.type==='video'?`<video src="${esc(it.src)}" controls autoplay playsinline></video>`:`<img src="${esc(it.src)}" alt="">`;cap.textContent=it.cap||'';lb.classList.add('on');requestAnimationFrame(()=>lb.classList.add('show'));};
+const close=()=>{const v=body.querySelector('video');if(v)v.pause();lb.classList.remove('show');setTimeout(()=>{lb.classList.remove('on');body.innerHTML='';},250);};
+deck.addEventListener('click',e=>{const b=e.target.closest('.hot');if(!b)return;open(DATA[b.dataset.s].items[b.dataset.k]);});
+lb.addEventListener('click',e=>{if(e.target.tagName==='VIDEO')return;close();});
+document.addEventListener('keydown',e=>{
+ if(lb.classList.contains('on')){if(e.key==='Escape'||e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key===' '){e.preventDefault();close();}return;}
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
+ if(e.key==='Home')go(0);if(e.key==='End')go(cells.length-1);});
+setTimeout(()=>document.getElementById('hint').style.opacity=0,5000);
+}
+</script></body></html>
